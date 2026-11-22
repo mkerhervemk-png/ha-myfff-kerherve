@@ -77,6 +77,8 @@ class MyFFFConfigFlow(ConfigFlow, domain=DOMAIN):
         except Exception:  # noqa: BLE001
             _LOGGER.exception("Erreur MyFFF inattendue")
             return None, "unknown"
+        finally:
+            await client.async_close()
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors: dict[str, str] = {}

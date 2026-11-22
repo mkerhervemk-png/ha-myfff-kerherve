@@ -6,7 +6,6 @@ import pytest
 from custom_components.myfff.api import (
     FFFAccessDenied,
     FFFAuthError,
-    FFFConnectionError,
     OfficielsClient,
     parse_dashboard,
     parse_datetime,

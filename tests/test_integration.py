@@ -164,3 +164,18 @@ async def test_portal_down_keeps_retrying(hass: HomeAssistant, portal):
     entry.add_to_hass(hass)
     assert not await hass.config_entries.async_setup(entry.entry_id)
     assert entry.state is ConfigEntryState.SETUP_RETRY
+
+
+async def test_sessions_closed(hass: HomeAssistant, portal):
+    """Les sessions HTTP du test de connexion et du compte sont fermées."""
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
+    await hass.config_entries.flow.async_configure(
+        result["flow_id"], {"email": CREDS["email"], "password": "mauvais"}
+    )
+    assert portal.closed == 1
+
+    entry = await _setup(hass)
+    closed = portal.closed
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert portal.closed == closed + 1

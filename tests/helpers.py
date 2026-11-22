@@ -76,6 +76,11 @@ class FakePortal:
         self.calls: list[tuple[str, str]] = []
         self.posted: dict[str, str] | None = None
         self.status = 200
+        self.closed = 0
+
+    async def close(self) -> None:
+        """Comme aiohttp.ClientSession.close : compte les fermetures."""
+        self.closed += 1
 
     def request(self, method, url, data=None, **kwargs):
         self.calls.append((method, url))

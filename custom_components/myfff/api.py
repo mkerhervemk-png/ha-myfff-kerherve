@@ -343,6 +343,10 @@ class OfficielsClient:
         # Cet indicateur n'est vrai qu'après une page protégée effectivement validée.
         self._authenticated = False
 
+    async def async_close(self) -> None:
+        """Ferme la session HTTP propre à ce client."""
+        await self._session.close()
+
     @property
     def session_authenticated(self) -> bool:
         """Indique si une page protégée a récemment confirmé la session."""

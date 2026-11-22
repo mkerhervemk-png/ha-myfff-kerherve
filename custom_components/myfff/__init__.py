@@ -23,12 +23,17 @@ type MyFFFConfigEntry = ConfigEntry[MyFFFCoordinator]
 
 def create_client(hass: HomeAssistant, email: str, password: str) -> OfficielsClient:
     """Un client avec son propre pot de cookies (une session FFF par compte)."""
-    session = async_create_clientsession(hass, cookie_jar=aiohttp.CookieJar())
+    session = async_create_clientsession(
+        hass, auto_cleanup=False, cookie_jar=aiohttp.CookieJar()
+    )
     return OfficielsClient(session, email, password)
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: MyFFFConfigEntry) -> bool:
     client = create_client(hass, entry.data[CONF_EMAIL], entry.data[CONF_PASSWORD])
+    # Fermée au déchargement, et aussi quand la mise en route échoue puis est
+    # relancée : sinon chaque nouvel essai laisse une session ouverte.
+    entry.async_on_unload(client.async_close)
     coordinator = MyFFFCoordinator(hass, entry, client)
     # Lève ConfigEntryAuthFailed (reconnexion) ou ConfigEntryNotReady (réessai) si besoin.
     await coordinator.async_config_entry_first_refresh()

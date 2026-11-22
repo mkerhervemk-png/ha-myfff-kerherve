@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## 0.2.1 — fermeture des sessions HTTP
+
+- Ferme la session HTTP du compte au déchargement et à chaque nouvel essai de mise en route (auparavant, chaque rechargement ou réessai laissait une session ouverte jusqu'à l'arrêt de Home Assistant).
+- Ferme la session temporaire utilisée pour tester la connexion dans l'assistant de configuration.
+- Ajoute un test qui vérifie ces fermetures.
+
 ## 0.2.0 — diagnostic de sécurité et cycle de session
 
 - Distingue un HTTP 403 de sécurité d'un refus d'identifiants.
