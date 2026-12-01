@@ -48,6 +48,12 @@ une désignation arrivée pendant un redémarrage est signalée au démarrage su
 Options (bouton *Configurer*) : fréquence de lecture du portail (6 h par défaut, 1 à 24 h) et
 durée d'un match au calendrier (105 min par défaut).
 
+## Dépanner la connexion
+
+- **Accès refusé (HTTP 403)** → le serveur a refusé la requête. Si le refus persiste, contacte le support FFF avec la référence du refus indiquée dans les journaux, si elle est disponible.
+- **Compte sans accès au portail** → vérifie que le compte peut ouvrir le [Portail des Officiels](https://officiels.fff.fr/).
+- **Mot de passe modifié** → utilise la demande de reconnexion de Home Assistant pour mettre à jour l’entrée existante.
+
 ## Exemples d'automatisations
 
 Nouvelle désignation → notification :
